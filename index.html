@@ -1,0 +1,298 @@
+import React, { useState } from "react";
+
+// KSIT College Website - Single-file React component
+// TailwindCSS utility classes are used for styling (no imports required here).
+// Usage: Drop this file into a Create React App, Vite, or Next.js project and render <KSITWebsite />.
+
+export default function KSITWebsite() {
+  const [route, setRoute] = useState("home");
+  const [contact, setContact] = useState({ name: "", email: "", message: "" });
+  const departments = [
+    { id: 1, name: "Computer Science", head: "Dr. Asha Rao", desc: "AI, ML, Systems, Software Engineering." },
+    { id: 2, name: "Electronics & Communication", head: "Dr. Ravi Menon", desc: "Embedded Systems, VLSI, Signal Processing." },
+    { id: 3, name: "Civil Engineering", head: "Prof. Neeta Singh", desc: "Structures, Geotech, Environmental." },
+    { id: 4, name: "Business & Management", head: "Dr. Priya Kumar", desc: "Management, Entrepreneurship, Finance." }
+  ];
+
+  const events = [
+    { id: 1, title: "Annual Tech Fest", date: "Oct 12, 2025", summary: "Hackathons, workshops and competitions." },
+    { id: 2, title: "Alumni Meet", date: "Dec 05, 2025", summary: "Reconnect with alumni and mentors." }
+  ];
+
+  function handleSendContact(e) {
+    e.preventDefault();
+    // For demo: simply log. In a real site you'd POST this to an API endpoint.
+    console.log("Contact message sent", contact);
+    alert("Thanks " + (contact.name || "there") + ", we received your message!");
+    setContact({ name: "", email: "", message: "" });
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      {/* Header / Nav */}
+      <header className="bg-white shadow-sm sticky top-0 z-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-indigo-600 text-white rounded-md flex items-center justify-center font-bold">KS</div>
+              <div>
+                <h1 className="text-lg font-semibold">KSIT College</h1>
+                <p className="text-xs text-gray-500 -mt-1">Knowledge. Skills. Impact.</p>
+              </div>
+            </div>
+
+            <nav className="hidden md:flex items-center gap-6 text-sm">
+              <button onClick={() => setRoute("home")} className={"hover:text-indigo-600 " + (route === "home" ? "text-indigo-600 font-medium" : "text-gray-700")}>Home</button>
+              <button onClick={() => setRoute("about")} className={"hover:text-indigo-600 " + (route === "about" ? "text-indigo-600 font-medium" : "text-gray-700")}>About</button>
+              <button onClick={() => setRoute("admissions")} className={"hover:text-indigo-600 " + (route === "admissions" ? "text-indigo-600 font-medium" : "text-gray-700")}>Admissions</button>
+              <button onClick={() => setRoute("departments")} className={"hover:text-indigo-600 " + (route === "departments" ? "text-indigo-600 font-medium" : "text-gray-700")}>Departments</button>
+              <button onClick={() => setRoute("events")} className={"hover:text-indigo-600 " + (route === "events" ? "text-indigo-600 font-medium" : "text-gray-700")}>Events</button>
+              <button onClick={() => setRoute("contact")} className={"hover:text-indigo-600 " + (route === "contact" ? "text-indigo-600 font-medium" : "text-gray-700")}>Contact</button>
+            </nav>
+
+            <div className="md:hidden">
+              <select onChange={(e) => setRoute(e.target.value)} value={route} className="border rounded px-2 py-1">
+                <option value="home">Home</option>
+                <option value="about">About</option>
+                <option value="admissions">Admissions</option>
+                <option value="departments">Departments</option>
+                <option value="events">Events</option>
+                <option value="contact">Contact</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main content */}
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {route === "home" && (
+          <section aria-labelledby="home-heading">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+              <div>
+                <h2 id="home-heading" className="text-3xl sm:text-4xl font-extrabold leading-tight">Welcome to KSIT College</h2>
+                <p className="mt-4 text-gray-600">A center for excellence delivering transformational education in engineering, management and applied sciences. Join a community where ideas become impact.</p>
+
+                <div className="mt-6 flex gap-4">
+                  <button onClick={() => setRoute("admissions")} className="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-indigo-600 text-white font-medium shadow">Apply Now</button>
+                  <button onClick={() => setRoute("departments")} className="inline-flex items-center justify-center px-5 py-2.5 rounded-md border border-gray-200 text-gray-700">Explore Departments</button>
+                </div>
+
+                <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-4 bg-white rounded-lg border">
+                    <h3 className="text-sm font-semibold">Placements</h3>
+                    <p className="text-xs text-gray-500 mt-1">Top recruiters, skill-building and 95%+ internship support.</p>
+                  </div>
+                  <div className="p-4 bg-white rounded-lg border">
+                    <h3 className="text-sm font-semibold">Research & Labs</h3>
+                    <p className="text-xs text-gray-500 mt-1">Active labs, funded projects and industry collaborations.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div className="rounded-lg overflow-hidden shadow-lg">
+                  <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&q=80&auto=format&fit=crop" alt="KSIT campus" className="w-full h-64 object-cover" />
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="bg-white p-6 rounded-lg shadow-sm">
+                <h4 className="font-semibold">Undergraduate Programs</h4>
+                <p className="text-sm text-gray-500 mt-2">B.Tech in multiple disciplines with semester internships and project-based learning.</p>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg shadow-sm">
+                <h4 className="font-semibold">Postgraduate Programs</h4>
+                <p className="text-sm text-gray-500 mt-2">M.Tech, MBA and specialized diplomas aligned to industry needs.</p>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg shadow-sm">
+                <h4 className="font-semibold">Student Life</h4>
+                <p className="text-sm text-gray-500 mt-2">Clubs, cultural fests, sports and community initiatives.</p>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {route === "about" && (
+          <section aria-labelledby="about-heading">
+            <h2 id="about-heading" className="text-2xl font-bold">About KSIT</h2>
+            <p className="mt-4 text-gray-600">KSIT College was founded with a mission to create skilled professionals who contribute to society and industry. We emphasize hands-on learning, ethical leadership, and research-driven innovation.</p>
+
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="bg-white p-6 rounded-lg border">
+                <h3 className="font-semibold">Vision</h3>
+                <p className="text-sm text-gray-500 mt-2">To be a leading institute of higher learning recognized for excellence in education and research.</p>
+              </div>
+              <div className="bg-white p-6 rounded-lg border">
+                <h3 className="font-semibold">Mission</h3>
+                <p className="text-sm text-gray-500 mt-2">Empower students with knowledge, skills, and values to build sustainable futures.</p>
+              </div>
+              <div className="bg-white p-6 rounded-lg border">
+                <h3 className="font-semibold">Accreditations</h3>
+                <p className="text-sm text-gray-500 mt-2">AICTE approved, ISO certified and NAAC accredited (A Grade).</p>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {route === "admissions" && (
+          <section aria-labelledby="admissions-heading">
+            <h2 id="admissions-heading" className="text-2xl font-bold">Admissions</h2>
+            <p className="mt-4 text-gray-600">Apply online for undergraduate and postgraduate programs. Admissions are based on merit and entrance tests where applicable.</p>
+
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-white p-6 rounded-lg border">
+                <h3 className="font-semibold">How to Apply</h3>
+                <ol className="list-decimal list-inside text-sm text-gray-600 mt-2">
+                  <li>Fill the online application form.</li>
+                  <li>Upload required documents (ID, certificates, photos).</li>
+                  <li>Pay application fee and submit.</li>
+                  <li>Attend counselling / interviews (if applicable).</li>
+                </ol>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg border">
+                <h3 className="font-semibold">Important Dates</h3>
+                <ul className="text-sm text-gray-600 mt-2 space-y-1">
+                  <li>Applications open: Aug 1, 2025</li>
+                  <li>Last date to apply: Sep 30, 2025</li>
+                  <li>Entrance test / Counselling: Oct 15 - Oct 25, 2025</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-8 bg-white p-6 rounded-lg border">
+              <h3 className="font-semibold">Quick Apply</h3>
+              <form onSubmit={(e) => { e.preventDefault(); alert('Application submitted (demo)'); }} className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <input required placeholder="Full name" className="p-2 border rounded" />
+                <input required placeholder="Email" type="email" className="p-2 border rounded" />
+                <select className="p-2 border rounded">
+                  <option>Program of interest</option>
+                  <option>B.Tech - Computer Science</option>
+                  <option>B.Tech - ECE</option>
+                  <option>MBA</option>
+                </select>
+                <button type="submit" className="p-2 bg-indigo-600 text-white rounded">Submit Application</button>
+              </form>
+            </div>
+          </section>
+        )}
+
+        {route === "departments" && (
+          <section aria-labelledby="departments-heading">
+            <h2 id="departments-heading" className="text-2xl font-bold">Departments</h2>
+            <p className="mt-4 text-gray-600">Our departments combine academic rigour with practical exposure and industry collaborations.</p>
+
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {departments.map((d) => (
+                <article key={d.id} className="bg-white rounded-lg border p-5">
+                  <h3 className="font-semibold">{d.name}</h3>
+                  <p className="text-sm text-gray-500 mt-1">Head: {d.head}</p>
+                  <p className="text-sm text-gray-600 mt-3">{d.desc}</p>
+                  <div className="mt-4">
+                    <button onClick={() => alert(d.name + ' — contact dept at dept@example.com')} className="text-indigo-600 text-sm">Contact Department</button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {route === "events" && (
+          <section aria-labelledby="events-heading">
+            <h2 id="events-heading" className="text-2xl font-bold">Events & News</h2>
+            <p className="mt-4 text-gray-600">Stay updated with campus events, seminars and announcements.</p>
+
+            <div className="mt-6 space-y-4">
+              {events.map((ev) => (
+                <div key={ev.id} className="bg-white p-4 rounded-lg border flex justify-between items-center">
+                  <div>
+                    <h3 className="font-semibold">{ev.title}</h3>
+                    <p className="text-sm text-gray-500">{ev.summary}</p>
+                  </div>
+                  <div className="text-sm text-gray-700">{ev.date}</div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {route === "contact" && (
+          <section aria-labelledby="contact-heading">
+            <h2 id="contact-heading" className="text-2xl font-bold">Contact Us</h2>
+            <p className="mt-4 text-gray-600">Have questions? Reach out to our admissions or general office.</p>
+
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-white p-6 rounded-lg border">
+                <h3 className="font-semibold">Office</h3>
+                <p className="text-sm text-gray-600 mt-2">Main Campus, 32 Knowledge Lane, Cityname, State, 560001</p>
+                <p className="text-sm text-gray-600 mt-2">Phone: +91 80 1234 5678</p>
+                <p className="text-sm text-gray-600 mt-2">Email: info@ksit.edu</p>
+                <div className="mt-4">
+                  <iframe title="KSIT map" src="https://www.google.com/maps?q=bangalore&output=embed" className="w-full h-40 rounded" />
+                </div>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg border">
+                <h3 className="font-semibold">Send us a message</h3>
+                <form onSubmit={handleSendContact} className="mt-4 space-y-3">
+                  <input required value={contact.name} onChange={(e) => setContact((s) => ({ ...s, name: e.target.value }))} placeholder="Your name" className="w-full p-2 border rounded" />
+                  <input required value={contact.email} onChange={(e) => setContact((s) => ({ ...s, email: e.target.value }))} placeholder="Your email" type="email" className="w-full p-2 border rounded" />
+                  <textarea required value={contact.message} onChange={(e) => setContact((s) => ({ ...s, message: e.target.value }))} placeholder="Message" className="w-full p-2 border rounded h-24" />
+                  <div className="flex justify-end">
+                    <button type="submit" className="px-4 py-2 bg-indigo-600 text-white rounded">Send Message</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </section>
+        )}
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-white border-t">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between items-start gap-6">
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-indigo-600 text-white rounded-md flex items-center justify-center font-bold">KS</div>
+              <div>
+                <h3 className="font-semibold">KSIT College</h3>
+                <p className="text-xs text-gray-500">Empowering future leaders since 1995</p>
+              </div>
+            </div>
+            <p className="text-sm text-gray-600 mt-4">Subscribe to our newsletter for updates.</p>
+            <div className="mt-3 flex gap-2">
+              <input placeholder="Email" className="p-2 border rounded" />
+              <button className="px-3 py-2 bg-indigo-600 text-white rounded">Subscribe</button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-6 w-full md:w-auto">
+            <div>
+              <h4 className="font-semibold">Quick links</h4>
+              <ul className="text-sm text-gray-600 mt-2 space-y-1">
+                <li><button onClick={() => setRoute('about')} className="hover:underline">About</button></li>
+                <li><button onClick={() => setRoute('admissions')} className="hover:underline">Admissions</button></li>
+                <li><button onClick={() => setRoute('departments')} className="hover:underline">Departments</button></li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="font-semibold">Contact</h4>
+              <ul className="text-sm text-gray-600 mt-2 space-y-1">
+                <li>Phone: +91 80 1234 5678</li>
+                <li>Email: info@ksit.edu</li>
+                <li>Address: 32 Knowledge Lane</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="text-center text-xs text-gray-500 py-3">© {new Date().getFullYear()} KSIT College. All rights reserved.</div>
+      </footer>
+    </div>
+  );
+}
